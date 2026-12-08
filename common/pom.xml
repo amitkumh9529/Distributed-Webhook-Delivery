@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.amith.webhooks</groupId>
+        <artifactId>webhook-delivery-service</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>common</artifactId>
+    <name>common</name>
+    <description>Shared contracts, Redis key constants, JSON codec, and HMAC signing utilities</description>
+
+    <dependencies>
+        <!-- Bean Validation annotations only (no validator engine here; producer supplies it) -->
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+        </dependency>
+
+        <!-- Jackson wire format annotations and ObjectMapper for Redis JSON codec -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+        </dependency>
+
+        <!-- Required so Jackson can serialize/deserialize java.time.Instant on DeliveryJob and DlqEntry -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
+        </dependency>
+    </dependencies>
+
+    <!-- Deliberately no spring-boot-maven-plugin: common must remain a standard library JAR,
+         not a repackaged executable fat JAR, so producer and worker can import its classes. -->
+</project>
