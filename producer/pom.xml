@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.amith.webhooks</groupId>
+        <artifactId>webhook-delivery-service</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>producer</artifactId>
+    <name>producer</name>
+    <description>HTTP ingest service: validates incoming webhook events, blocks SSRF, and enqueues jobs to Redis</description>
+
+    <dependencies>
+        <!-- Shared Event, DeliveryJob, JobCodec, and RedisKeys contracts -->
+        <dependency>
+            <groupId>com.amith.webhooks</groupId>
+            <artifactId>common</artifactId>
+        </dependency>
+
+        <!-- Spring MVC + embedded Tomcat + Jackson for POST /events -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- Hibernate Validator engine that enforces @NotBlank/@Pattern/@Size on Event -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- Lettuce Redis client + StringRedisTemplate + Redis HealthIndicator -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
+        </dependency>
+
+        <!-- Exposes /actuator/health (with liveness/readiness probe groups) and metrics -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- Formats Micrometer metrics for Prometheus scraping at /actuator/prometheus -->
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-prometheus</artifactId>
+        </dependency>
+    </dependencies>
+
+    <!-- Executable fat JAR for deployment -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
