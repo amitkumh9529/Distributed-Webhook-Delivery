@@ -1,0 +1,42 @@
+# ===== Secrets — NEVER commit =====
+.env
+.env.*
+!.env.example
+application-local.properties
+*.key
+*.pem
+secrets/
+
+# Kubernetes Secret manifests holding real values (templates use *.yaml.example)
+k8s/**/*secret*.yaml
+k8s/**/*secret*.yml
+!k8s/**/*secret*.yaml.example
+
+# ===== Maven build output =====
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+
+# ===== IDE =====
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/settings.json
+.settings/
+.classpath
+.project
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Logs & Python cache =====
+*.log
+logs/
+__pycache__/
+*.pyc
+
+# ===== Local planning / study notes =====
+context.md
+plan.md

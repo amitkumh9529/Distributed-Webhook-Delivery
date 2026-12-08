@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 1. INHERITANCE: spring-boot-starter-parent supplies tested-together
+         versions (BOM) and plugin defaults for all Spring Boot libraries. -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.5</version>
+        <relativePath/>
+    </parent>
+
+    <!-- 2. IDENTITY (GAV coordinates) & PACKAGING:
+         'pom' means this root produces no JAR — it only coordinates modules. -->
+    <groupId>com.amith.webhooks</groupId>
+    <artifactId>webhook-delivery-service</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>webhook-delivery-service</name>
+    <description>Distributed webhook delivery service — Spring Boot producer/worker on Redis and PostgreSQL</description>
+
+    <!-- 3. AGGREGATION: Maven reactor builds these in dependency order
+         ('common' first because 'producer' and 'worker' depend on it). -->
+    <modules>
+        <module>common</module>
+        <module>producer</module>
+        <module>worker</module>
+    </modules>
+
+    <!-- 4. PROPERTIES: single source of truth inherited by every module. -->
+    <properties>
+        <java.version>21</java.version>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Pinned manually because spring-boot-starter-parent does NOT manage JaCoCo. -->
+        <jacoco.version>0.8.12</jacoco.version>
+    </properties>
+
+    <!-- 5. DEPENDENCY MANAGEMENT: declares the version of 'common' so child
+         modules can depend on it without repeating <version>, without forcing
+         every module (including 'common' itself) to inherit it. -->
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.amith.webhooks</groupId>
+                <artifactId>common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- 6. SHARED DEPENDENCIES: inherited automatically by EVERY module.
+         Keep this minimal — only what all three modules genuinely need. -->
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <!-- 7. BUILD PLUGINS: code Maven runs during the build (not app runtime deps).
+         Declared here so all three modules get JaCoCo coverage reporting. -->
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+                <executions>
+                    <!-- Attaches -javaagent to Surefire's argLine before tests run.
+                         Warning: never overwrite <argLine> in surefire config. -->
+                    <execution>
+                        <id>jacoco-prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <!-- Generates target/site/jacoco/ HTML & CSV reports during 'test'
+                         (instead of default 'verify') so `mvn test` produces reports too. -->
+                    <execution>
+                        <id>jacoco-report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
